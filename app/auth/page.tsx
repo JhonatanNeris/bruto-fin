@@ -8,13 +8,38 @@ import { Label } from "@/components/ui/label"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import { useState } from "react"
 
 const Auth = () => {
     const router = useRouter();
 
-    const handleLogin = (e: React.FormEvent) => {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        router.push("/dashboard");
+
+        if (loading) return;
+
+        try {
+            setLoading(true);
+
+            const res = await fetch(`/api/auth/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password }),
+            });
+
+            if (!res.ok) throw new Error("Falha no login");
+
+            router.push("/dashboard");
+
+        } catch (error) {
+            console.error("Login error:", error);
+        } finally {
+            setLoading(false);
+        }
     };
     return (
         <div className="flex min-h-screen items-center justify-center bg-muted/30 p-4">
@@ -40,14 +65,22 @@ const Auth = () => {
                     <form onSubmit={handleLogin} className="space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="email">Email</Label>
-                            <Input id="email" type="email" placeholder="nome@exemplo.com" required className="h-11" />
+                            <Input
+                                id="email"
+                                type="email"
+                                placeholder="nome@exemplo.com"
+                                required
+                                className="h-11"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                            />
                         </div>
                         <div className="space-y-2">
                             <div className="flex items-center justify-between">
                                 <Label htmlFor="password">Senha</Label>
                                 <Button variant="link" className="p-0 h-auto text-xs">Esqueceu a senha?</Button>
                             </div>
-                            <Input id="password" type="password" required className="h-11" />
+                            <Input id="password" type="password" required className="h-11" value={password} onChange={(e) => setPassword(e.target.value)} />
                         </div>
                         <Button type="submit" className="w-full h-11 text-lg font-semibold mt-6">
                             Entrar
