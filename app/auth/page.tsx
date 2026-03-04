@@ -9,6 +9,7 @@ import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
+import { toast } from "sonner"
 
 const Auth = () => {
     const router = useRouter();
@@ -33,10 +34,13 @@ const Auth = () => {
 
             if (!res.ok) throw new Error("Falha no login");
 
+            toast.success("Login realizado");
+
             router.push("/dashboard");
 
         } catch (error) {
             console.error("Login error:", error);
+            toast.error("Falha no login");
         } finally {
             setLoading(false);
         }
