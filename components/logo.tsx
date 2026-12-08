@@ -1,6 +1,12 @@
 import { cn } from "@/lib/utils";
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({
+  className,
+  inverted = false,
+}: {
+  className?: string;
+  inverted?: boolean;
+}) {
   return (
     <div className={cn("flex items-center gap-2", className)}>
       <svg
@@ -9,7 +15,7 @@ export function Logo({ className }: { className?: string }) {
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="text-primary"
+        className={inverted ? "text-emerald-400" : "text-primary"}
       >
         <path
           d="M12 2L2 7V17L12 22L22 17V7L12 2Z"
@@ -37,7 +43,12 @@ export function Logo({ className }: { className?: string }) {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="font-headline text-lg font-bold text-sidebar-foreground group-data-[collapsible=icon]:hidden">
+      <span
+        className={cn(
+          "font-headline text-lg font-bold tracking-tight group-data-[collapsible=icon]:hidden",
+          inverted ? "text-white" : "text-sidebar-foreground"
+        )}
+      >
         Bruto Fin
       </span>
     </div>

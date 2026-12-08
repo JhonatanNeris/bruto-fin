@@ -1,14 +1,19 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 
 export async function backendFetch(path: string, init: RequestInit = {}) {
-    const cookieStore = await cookies();
+    const [cookieStore, headerStore] = await Promise.all([cookies(), headers()]);
     const cookieName = process.env.JWT_COOKIE_NAME ?? "bf_token";
-    const token = cookieStore.get(cookieName)?.value;
+    const refreshedToken = headerStore.get("x-bf-refreshed-token");
+    const token = refreshedToken || cookieStore.get(cookieName)?.value;
 
-    const headers = new Headers(init.headers);
-    headers.set("Content-Type", headers.get("Content-Type") ?? "application/json");
-    if (token) headers.set("Authorization", `Bearer ${token}`);
+    const reqHeaders = new Headers(init.headers);
+    if (!reqHeaders.has("Content-Type") && !(init.body instanceof FormData)) {
+        reqHeaders.set("Content-Type", "application/json");
+    }
+    if (token) {
+        reqHeaders.set("Authorization", `Bearer ${token}`);
+    }
 
     const url = `${process.env.BACKEND_URL}${path}`;
-    return fetch(url, { ...init, headers });
+    return fetch(url, { ...init, headers: reqHeaders });
 }
