@@ -84,3 +84,25 @@ export type SharedOverview = {
     netFutureBalanceCents: number;
     pendingActionsCount: number;
 };
+
+export type SafeToSpendStatus = "Healthy" | "Tight" | "Deficit";
+
+export type SafeToSpendReport = {
+    period: { month: number; year: number };
+    currentBalanceCents: number;
+    pendingRecurringIncomeCents: number;
+    pendingRecurringExpenseCents: number;
+    futureScheduledIncomeCents: number;
+    futureScheduledExpenseCents: number;
+    unpaidInvoicesDueThisMonthCents: number;
+    monthlyIncomeCents: number;
+    monthlyExpenseCents: number;
+    transactionsCountThisMonth: number;
+    safeToSpendMonthCents: number;
+    safeToSpendThisWeekCents: number;
+    safeToSpendPerDayCents: number;
+    daysRemainingInMonth: number;
+    totalBudgetLimitCents: number;
+    totalBudgetRemainingCents: number;
+    status: SafeToSpendStatus | string;
+};

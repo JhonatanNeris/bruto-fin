@@ -356,6 +356,7 @@ export function RecurringsClient({
                                         <Button
                                             size="icon"
                                             variant="ghost"
+                                            aria-label={`Editar recorrência ${rec.description}`}
                                             className="h-8 w-8"
                                             onClick={() => openEdit(rec)}
                                         >
@@ -364,6 +365,11 @@ export function RecurringsClient({
                                         <Button
                                             size="icon"
                                             variant="ghost"
+                                            aria-label={
+                                                rec.isActive
+                                                    ? `Pausar recorrência ${rec.description}`
+                                                    : `Retomar recorrência ${rec.description}`
+                                            }
                                             className="h-8 w-8"
                                             onClick={() => handleToggle(rec)}
                                             title={rec.isActive ? "Pausar" : "Retomar"}
@@ -377,6 +383,7 @@ export function RecurringsClient({
                                         <Button
                                             size="icon"
                                             variant="ghost"
+                                            aria-label={`Excluir recorrência ${rec.description}`}
                                             className="h-8 w-8 text-destructive"
                                             onClick={() => handleDelete(rec.id)}
                                         >

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { formatMonthYear } from "@/features/groups/lib/formatters";
 import { formatCentsDisplay, parsePastedCurrency } from "@/lib/currency";
 import { formatCurrency } from "@/lib/utils";
 
@@ -46,5 +47,12 @@ describe("parsePastedCurrency", () => {
     it("returns null for non-numeric garbage and 0 for empty", () => {
         expect(parsePastedCurrency("   ")).toBe(0);
         expect(parsePastedCurrency("abc")).toBeNull();
+    });
+});
+
+describe("formatMonthYear", () => {
+    it("capitalizes only the month name and preserves lowercase pt-BR preposition 'de'", () => {
+        expect(formatMonthYear(12, 2026)).toBe("Dezembro de 2026");
+        expect(formatMonthYear(1, 2027)).toBe("Janeiro de 2027");
     });
 });

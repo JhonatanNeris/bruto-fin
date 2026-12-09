@@ -106,7 +106,7 @@ export async function RecentTransactions() {
                     <div className="flex h-[240px] flex-col items-center justify-center gap-3 text-center text-sm text-muted-foreground">
                         <p>Suas movimentações mais recentes aparecerão aqui.</p>
                         <Button asChild size="sm" variant="outline">
-                            <Link href="/transactions">Nova transação</Link>
+                            <Link href="/transactions?new=1">Nova transação</Link>
                         </Button>
                     </div>
                 ) : (

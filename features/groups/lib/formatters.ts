@@ -154,5 +154,9 @@ export function formatShortDate(dateValue: string | Date): string {
 
 export function formatMonthYear(month: number, year: number): string {
     const d = new Date(year, month - 1, 1);
-    return d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+    const formatted = d.toLocaleDateString("pt-BR", {
+        month: "long",
+        year: "numeric",
+    });
+    return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }

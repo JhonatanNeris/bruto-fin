@@ -179,6 +179,16 @@ export function TransactionsClient({
         }
     }, [autoOpenNew, openCreate, router]);
 
+    useEffect(() => {
+        const handleUpdated = () => {
+            void refresh();
+        };
+        window.addEventListener("bruto:finance-updated", handleUpdated);
+        return () => {
+            window.removeEventListener("bruto:finance-updated", handleUpdated);
+        };
+    }, [refresh]);
+
     const handleDelete = async (id: number) => {
         try {
             await apiRequest(`/api/transactions/${id}`, { method: "DELETE" });

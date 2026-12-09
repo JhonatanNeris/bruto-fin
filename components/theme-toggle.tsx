@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,8 +17,15 @@ const OPTIONS = [
   { value: "system", label: "Sistema", icon: Monitor },
 ] as const;
 
+const emptySubscribe = () => () => {};
+
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   return (
     <DropdownMenu>
@@ -36,7 +44,7 @@ export function ThemeToggle() {
       <DropdownMenuContent align="end" className="w-36">
         {OPTIONS.map((opt) => {
           const Icon = opt.icon;
-          const active = theme === opt.value;
+          const active = mounted && theme === opt.value;
           return (
             <DropdownMenuItem
               key={opt.value}

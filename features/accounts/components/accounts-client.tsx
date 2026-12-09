@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
     Archive,
@@ -8,6 +8,7 @@ import {
     Landmark,
     Pencil,
     Plus,
+    Scale,
     Trash2,
     Wallet,
 } from "lucide-react";
@@ -45,6 +46,7 @@ import {
 import type { Account } from "@/lib/types";
 import { cn, formatCurrency } from "@/lib/utils";
 import { apiRequest } from "@/features/groups/lib/api-client";
+import { ReconcileBalanceDialog } from "./reconcile-balance-dialog";
 
 const ACCOUNT_TYPES = [
     "Conta Corrente",
@@ -70,6 +72,7 @@ export function AccountsClient({ initialAccounts }: AccountsClientProps) {
     const [type, setType] = useState(ACCOUNT_TYPES[0]);
     const [initialBalanceCents, setInitialBalanceCents] = useState(0);
     const [saving, setSaving] = useState(false);
+    const [reconcilingAccount, setReconcilingAccount] = useState<Account | null>(null);
 
     const refresh = useCallback(
         async (includeArchived = showArchived) => {
@@ -89,6 +92,16 @@ export function AccountsClient({ initialAccounts }: AccountsClientProps) {
         },
         [showArchived, router]
     );
+
+    useEffect(() => {
+        const handleUpdated = () => {
+            void refresh();
+        };
+        window.addEventListener("bruto:finance-updated", handleUpdated);
+        return () => {
+            window.removeEventListener("bruto:finance-updated", handleUpdated);
+        };
+    }, [refresh]);
 
     const openCreate = () => {
         setEditing(null);
@@ -290,7 +303,17 @@ export function AccountsClient({ initialAccounts }: AccountsClientProps) {
                                 </p>
                             </CardContent>
 
-                            <CardFooter className="flex items-center justify-end gap-1.5 pt-2 border-t">
+                            <CardFooter className="flex flex-wrap items-center justify-end gap-1.5 pt-2 border-t">
+                                {acc.isActive && (
+                                    <Button
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => setReconcilingAccount(acc)}
+                                    >
+                                        <Scale className="mr-1.5 h-3.5 w-3.5" />
+                                        Ajustar saldo
+                                    </Button>
+                                )}
                                 <Button
                                     size="sm"
                                     variant="ghost"
@@ -380,7 +403,7 @@ export function AccountsClient({ initialAccounts }: AccountsClientProps) {
                                 allowNegative
                             />
                             <p className="text-[11px] text-muted-foreground">
-                                Pressione &quot;-&quot; para informar saldo inicial negativo.
+                                Use o botão +/- ou pressione &quot;-&quot; para alternar saldo negativo.
                             </p>
                         </div>
 
@@ -403,6 +426,14 @@ export function AccountsClient({ initialAccounts }: AccountsClientProps) {
                     </form>
                 </DialogContent>
             </Dialog>
+
+            <ReconcileBalanceDialog
+                account={reconcilingAccount}
+                onOpenChange={(open) => {
+                    if (!open) setReconcilingAccount(null);
+                }}
+                onReconciled={refresh}
+            />
         </div>
     );
 }

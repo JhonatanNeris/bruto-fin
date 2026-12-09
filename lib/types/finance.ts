@@ -43,6 +43,53 @@ export type Account = {
     isActive: boolean;
 };
 
+export type TransactionFeedback = {
+    message: string;
+    level: "info" | "warning" | "danger" | string;
+    budgetLimitCents: number | null;
+    budgetSpentCents: number | null;
+    budgetRemainingCents: number | null;
+    budgetUsagePercentage: number | null;
+    categoryName: string | null;
+};
+
+export type CategorySuggestion = {
+    categoryId: number | null;
+    categoryName: string | null;
+    categoryColor: string | null;
+    confidence: "high" | "medium" | "low" | "none" | string;
+    reason: string | null;
+};
+
+export type ReconcileAccountResult = {
+    accountId: number;
+    previousBalanceCents: number;
+    newBalanceCents: number;
+    differenceCents: number;
+    adjusted: boolean;
+    adjustmentTransaction: Transaction | null;
+};
+
+export type OnboardingStatus = {
+    hasAccounts: boolean;
+    accountsCount: number;
+    hasCategories: boolean;
+    categoriesCount: number;
+    hasTransactions: boolean;
+    transactionsCount: number;
+    hasRecurrings: boolean;
+    recurringsCount: number;
+    needsOnboarding: boolean;
+    progressPercent: number;
+};
+
+export type OnboardingSetupResult = {
+    accountId: number | null;
+    categoriesCreatedCount: number;
+    recurringsCreatedCount: number;
+    transactionsCreatedCount: number;
+};
+
 export type Transaction = {
     id: number;
     description: string;
@@ -57,6 +104,7 @@ export type Transaction = {
     totalInstallments?: number | null;
     sharedSettlementId?: number | null;
     tags?: Tag[];
+    feedback?: TransactionFeedback | null;
 };
 
 export type TransactionAttachment = {
@@ -71,6 +119,7 @@ export type TransactionAttachment = {
 export type ImportResult = {
     importedCount: number;
     skippedDuplicatesCount: number;
+    autoCategorizedCount?: number;
     errors: string[];
 };
 

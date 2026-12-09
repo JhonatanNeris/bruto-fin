@@ -344,7 +344,7 @@ export function RealCostSimulator() {
                     size="sm"
                     className="shrink-0 bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400"
                   >
-                    <Link href="/auth">
+                    <Link href="/auth?mode=register">
                       Usar no meu mês
                       <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                     </Link>

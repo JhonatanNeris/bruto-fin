@@ -174,26 +174,30 @@ export function BudgetsClient({
             <PageHeader
                 title="Orçamentos Pessoais"
                 actions={
-                    <div className="flex items-center gap-2">
-                        <Button
-                            size="icon"
-                            variant="outline"
-                            disabled={loading}
-                            onClick={() => shiftMonth(-1)}
-                        >
-                            <ChevronLeft className="h-4 w-4" />
-                        </Button>
-                        <span className="min-w-[140px] text-center text-sm font-medium capitalize">
-                            {formatMonthYear(month, year)}
-                        </span>
-                        <Button
-                            size="icon"
-                            variant="outline"
-                            disabled={loading}
-                            onClick={() => shiftMonth(1)}
-                        >
-                            <ChevronRight className="h-4 w-4" />
-                        </Button>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <div className="inline-flex items-center gap-1.5">
+                            <Button
+                                size="icon"
+                                variant="outline"
+                                aria-label="Mês anterior"
+                                disabled={loading}
+                                onClick={() => shiftMonth(-1)}
+                            >
+                                <ChevronLeft className="h-4 w-4" />
+                            </Button>
+                            <span className="min-w-[136px] text-center text-sm font-medium">
+                                {formatMonthYear(month, year)}
+                            </span>
+                            <Button
+                                size="icon"
+                                variant="outline"
+                                aria-label="Próximo mês"
+                                disabled={loading}
+                                onClick={() => shiftMonth(1)}
+                            >
+                                <ChevronRight className="h-4 w-4" />
+                            </Button>
+                        </div>
                         <Button onClick={openCreate}>
                             <Plus className="mr-2 h-4 w-4" />
                             Novo Orçamento
@@ -278,6 +282,7 @@ export function BudgetsClient({
                                         <Button
                                             size="icon"
                                             variant="ghost"
+                                            aria-label={`Editar orçamento de ${b.categoryName}`}
                                             className="h-7 w-7"
                                             onClick={() => openEdit(b)}
                                         >
@@ -286,6 +291,7 @@ export function BudgetsClient({
                                         <Button
                                             size="icon"
                                             variant="ghost"
+                                            aria-label={`Excluir orçamento de ${b.categoryName}`}
                                             className="h-7 w-7 text-destructive"
                                             onClick={() => handleDelete(b.id)}
                                         >

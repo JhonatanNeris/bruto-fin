@@ -759,7 +759,7 @@ export function GroupDetailClient({
                                             key={`${p.year}-${p.month}`}
                                             className="rounded-lg border p-3 space-y-1"
                                         >
-                                            <p className="text-sm font-semibold capitalize">
+                                            <p className="text-sm font-semibold">
                                                 {formatMonthYear(p.month, p.year)}
                                             </p>
                                             <p className="text-xs text-muted-foreground">

@@ -383,6 +383,7 @@ export function CategoriesTagsClient({
                                                 <Button
                                                     size="icon"
                                                     variant="ghost"
+                                                    aria-label={`Editar categoria ${cat.name}`}
                                                     className="h-8 w-8"
                                                     onClick={() => openEditCat(cat)}
                                                 >
@@ -391,6 +392,11 @@ export function CategoriesTagsClient({
                                                 <Button
                                                     size="icon"
                                                     variant="ghost"
+                                                    aria-label={
+                                                        cat.isActive === false
+                                                            ? `Restaurar categoria ${cat.name}`
+                                                            : `Arquivar categoria ${cat.name}`
+                                                    }
                                                     className="h-8 w-8"
                                                     onClick={() => handleArchiveCat(cat)}
                                                     title={
@@ -408,6 +414,7 @@ export function CategoriesTagsClient({
                                                 <Button
                                                     size="icon"
                                                     variant="ghost"
+                                                    aria-label={`Excluir categoria ${cat.name}`}
                                                     className="h-8 w-8 text-destructive"
                                                     onClick={() => handleDeleteCat(cat.id)}
                                                 >
@@ -444,6 +451,7 @@ export function CategoriesTagsClient({
                                     <Button
                                         size="icon"
                                         variant="ghost"
+                                        aria-label={`Editar tag ${tag.name}`}
                                         className="h-8 w-8"
                                         onClick={() => openEditTag(tag)}
                                     >
@@ -452,6 +460,7 @@ export function CategoriesTagsClient({
                                     <Button
                                         size="icon"
                                         variant="ghost"
+                                        aria-label={`Excluir tag ${tag.name}`}
                                         className="h-8 w-8 text-destructive"
                                         onClick={() => handleDeleteTag(tag.id)}
                                     >
@@ -514,6 +523,7 @@ export function CategoriesTagsClient({
                                     <button
                                         key={c}
                                         type="button"
+                                        aria-label={`Selecionar cor ${c}`}
                                         onClick={() => setCatColor(c)}
                                         className={cn(
                                             "h-7 w-7 rounded-full border-2 transition-transform",
@@ -577,6 +587,7 @@ export function CategoriesTagsClient({
                                     <button
                                         key={c}
                                         type="button"
+                                        aria-label={`Selecionar cor ${c}`}
                                         onClick={() => setTagColor(c)}
                                         className={cn(
                                             "h-7 w-7 rounded-full border-2 transition-transform",

@@ -94,7 +94,7 @@ export function OverviewChart({ data = [] }: OverviewChartProps) {
                             mensal.
                         </p>
                         <Button asChild size="sm" variant="outline">
-                            <Link href="/transactions">
+                            <Link href="/transactions?new=1">
                                 Registrar primeira transação
                             </Link>
                         </Button>

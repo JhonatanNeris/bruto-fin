@@ -95,7 +95,7 @@ export function TransactionFiltersBar({
                         value={filters.accountId}
                         onValueChange={(v) => update("accountId", v)}
                     >
-                        <SelectTrigger>
+                        <SelectTrigger className="w-full">
                             <SelectValue placeholder="Conta" />
                         </SelectTrigger>
                         <SelectContent>
@@ -111,7 +111,7 @@ export function TransactionFiltersBar({
                         value={filters.categoryId}
                         onValueChange={(v) => update("categoryId", v)}
                     >
-                        <SelectTrigger>
+                        <SelectTrigger className="w-full">
                             <SelectValue placeholder="Categoria" />
                         </SelectTrigger>
                         <SelectContent>
@@ -127,7 +127,7 @@ export function TransactionFiltersBar({
                         value={filters.tagId}
                         onValueChange={(v) => update("tagId", v)}
                     >
-                        <SelectTrigger>
+                        <SelectTrigger className="w-full">
                             <SelectValue placeholder="Tag" />
                         </SelectTrigger>
                         <SelectContent>
@@ -143,7 +143,7 @@ export function TransactionFiltersBar({
                         value={filters.type}
                         onValueChange={(v) => update("type", v)}
                     >
-                        <SelectTrigger>
+                        <SelectTrigger className="w-full">
                             <SelectValue placeholder="Tipo" />
                         </SelectTrigger>
                         <SelectContent>

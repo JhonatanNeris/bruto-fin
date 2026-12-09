@@ -230,7 +230,7 @@ export function GroupPlanningTab({
             <section className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h2 className="text-base font-semibold flex items-center gap-2 capitalize">
+                        <h2 className="flex items-center gap-2 text-base font-semibold">
                             <Target className="h-4 w-4" />
                             Orçamentos da Casa — {formatMonthYear(month, year)}
                         </h2>

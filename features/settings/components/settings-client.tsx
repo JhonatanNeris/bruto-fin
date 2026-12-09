@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { KeyRound, Monitor, Moon, Palette, Sun, User as UserIcon } from "lucide-react";
@@ -24,9 +24,16 @@ interface SettingsClientProps {
     initialProfile: UserProfile | null;
 }
 
+const emptySubscribe = () => () => {};
+
 export function SettingsClient({ initialProfile }: SettingsClientProps) {
     const router = useRouter();
     const { theme, setTheme } = useTheme();
+    const mounted = useSyncExternalStore(
+        emptySubscribe,
+        () => true,
+        () => false
+    );
     const [name, setName] = useState(initialProfile?.name ?? "");
     const [savingProfile, setSavingProfile] = useState(false);
 
@@ -216,7 +223,7 @@ export function SettingsClient({ initialProfile }: SettingsClientProps) {
                                 ] as const
                             ).map((option) => {
                                 const Icon = option.icon;
-                                const active = theme === option.value;
+                                const active = mounted && theme === option.value;
                                 return (
                                     <button
                                         key={option.value}

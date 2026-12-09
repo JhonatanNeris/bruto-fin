@@ -71,8 +71,12 @@ export function TransactionImportDialog({
                 );
             }
             const result = data as ImportResult;
+            const autoCatText =
+                result.autoCategorizedCount && result.autoCategorizedCount > 0
+                    ? ` (${result.autoCategorizedCount} categorizada(s) automaticamente)`
+                    : "";
             toast.success(
-                `Importado: ${result.importedCount} transação(ões). Duplicadas ignoradas: ${result.skippedDuplicatesCount}.`
+                `Importado: ${result.importedCount} transação(ões)${autoCatText}. Duplicadas ignoradas: ${result.skippedDuplicatesCount}.`
             );
             onOpenChange(false);
             setFile(null);

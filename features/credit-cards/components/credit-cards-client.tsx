@@ -649,7 +649,7 @@ export function CreditCardsClient({
                                             <div className="flex flex-wrap items-center justify-between gap-3">
                                                 <div>
                                                     <div className="flex items-center gap-2">
-                                                        <CardTitle className="text-base capitalize">
+                                                        <CardTitle className="text-base">
                                                             Fatura{" "}
                                                             {formatMonthYear(
                                                                 inv.month,
@@ -998,7 +998,6 @@ export function CreditCardsClient({
                                 >
                                     <SelectTrigger
                                         id="card-exp-first-invoice"
-                                        className="capitalize"
                                     >
                                         <SelectValue />
                                     </SelectTrigger>
@@ -1011,7 +1010,6 @@ export function CreditCardsClient({
                                                 <SelectItem
                                                     key={key}
                                                     value={key}
-                                                    className="capitalize"
                                                 >
                                                     {formatMonthYear(opt.month, opt.year)}
                                                     {isSuggested ? " (sugerida)" : ""}

@@ -12,6 +12,8 @@ import PageHeader from "@/components/page-header";
 import { StatCard } from "@/components/stat-card";
 import { OverviewChart } from "@/components/overview-chart";
 import { RecentTransactions } from "@/components/recent-transactions";
+import { SafeToSpendCard } from "@/components/safe-to-spend-card";
+import { OnboardingWizard } from "@/features/onboarding/components/onboarding-wizard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,18 +24,35 @@ import {
     CardTitle,
 } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/utils";
-import { GetReports, getMonthlyEvolution } from "@/services/finance";
+import {
+    GetReports,
+    getCurrentUserProfile,
+    getMonthlyEvolution,
+    getOnboardingStatus,
+    getSafeToSpend,
+} from "@/services/finance";
 import {
     fetchRealCostReportServer,
     fetchSharedOverviewServer,
 } from "@/services/shared-groups";
 
 export default async function DashboardPage() {
-    const [report, evolution, sharedOverview, realCost] = await Promise.all([
+    const [
+        report,
+        evolution,
+        sharedOverview,
+        realCost,
+        safeToSpend,
+        onboardingStatus,
+        userProfile,
+    ] = await Promise.all([
         GetReports(),
         getMonthlyEvolution(6),
         fetchSharedOverviewServer(),
         fetchRealCostReportServer(),
+        getSafeToSpend(),
+        getOnboardingStatus(),
+        getCurrentUserProfile(),
     ]);
 
     const totalIncome = report?.monthlyIncome ?? 0;
@@ -44,6 +63,16 @@ export default async function DashboardPage() {
     return (
         <div className="flex flex-col gap-8 p-4 md:p-6">
             <PageHeader title="Dashboard" />
+
+            <OnboardingWizard
+                status={onboardingStatus}
+                userId={userProfile?.id}
+                userName={userProfile?.name}
+            />
+
+            {!onboardingStatus.needsOnboarding && (
+                <SafeToSpendCard data={safeToSpend} />
+            )}
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <StatCard

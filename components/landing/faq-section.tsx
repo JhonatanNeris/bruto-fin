@@ -58,7 +58,7 @@ export function FaqSection() {
                 variant="outline"
                 className="group border-zinc-300 text-zinc-900 hover:bg-zinc-50"
               >
-                <Link href="/auth">
+                <Link href="/auth?mode=register">
                   Criar conta e testar agora
                   <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { CurrencyInput } from "@/components/ui/currency-input";
@@ -74,6 +75,8 @@ export function TransactionFormDialog({
     const [installmentAmountMode, setInstallmentAmountMode] =
         useState<InstallmentAmountMode>("total");
     const [selectedTagIds, setSelectedTagIds] = useState<number[]>([]);
+    const [manualCategory, setManualCategory] = useState(false);
+    const [suggestedByHistory, setSuggestedByHistory] = useState(false);
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
@@ -88,6 +91,8 @@ export function TransactionFormDialog({
             setAccountId(String(editingTx.accountId));
             setCategoryId(editingTx.category ? String(editingTx.category.id) : "none");
             setSelectedTagIds((editingTx.tags ?? []).map((t) => t.id));
+            setManualCategory(true);
+            setSuggestedByHistory(false);
         } else {
             setLaunchMode(initialMode);
             setTxType(TransactionType.Expense);
@@ -106,8 +111,50 @@ export function TransactionFormDialog({
             setInstallmentsCount("2");
             setInstallmentAmountMode("total");
             setSelectedTagIds([]);
+            setManualCategory(false);
+            setSuggestedByHistory(false);
         }
     }, [open, editingTx, initialMode, accounts]);
+
+    useEffect(() => {
+        if (!open || editingTx || launchMode === "transfer" || manualCategory) {
+            return;
+        }
+
+        const trimmed = description.trim();
+        if (trimmed.length < 3) {
+            setSuggestedByHistory(false);
+            return;
+        }
+
+        const controller = new AbortController();
+        const timer = window.setTimeout(async () => {
+            try {
+                const res = await fetch(
+                    `/api/transactions/suggest-category?description=${encodeURIComponent(trimmed)}&type=${txType}`,
+                    { signal: controller.signal }
+                );
+                if (!res.ok) return;
+                const data = (await res.json()) as {
+                    categoryId?: number | null;
+                    confidence?: string;
+                };
+                if (data.categoryId && data.confidence !== "none") {
+                    setCategoryId(String(data.categoryId));
+                    setSuggestedByHistory(true);
+                } else {
+                    setSuggestedByHistory(false);
+                }
+            } catch {
+                // Ignora erro/abort
+            }
+        }, 300);
+
+        return () => {
+            window.clearTimeout(timer);
+            controller.abort();
+        };
+    }, [open, editingTx, launchMode, manualCategory, description, txType]);
 
     const matchingCategories = categories.filter(
         (c) =>
@@ -191,7 +238,7 @@ export function TransactionFormDialog({
                 });
                 toast.success("Parcelamento criado!");
             } else {
-                await apiRequest("/api/transactions", {
+                const created = await apiRequest<Transaction>("/api/transactions", {
                     method: "POST",
                     body: JSON.stringify({
                         description: description.trim(),
@@ -203,7 +250,22 @@ export function TransactionFormDialog({
                         tagIds: selectedTagIds,
                     }),
                 });
-                toast.success("Transação registrada!");
+                if (created.feedback?.message) {
+                    if (
+                        created.feedback.level === "danger" ||
+                        created.feedback.level === "warning"
+                    ) {
+                        toast.warning(
+                            `Transação registrada! ${created.feedback.message}`
+                        );
+                    } else {
+                        toast.success(
+                            `Transação registrada! ${created.feedback.message}`
+                        );
+                    }
+                } else {
+                    toast.success("Transação registrada!");
+                }
             }
 
             onOpenChange(false);
@@ -281,6 +343,8 @@ export function TransactionFormDialog({
                                     onValueChange={(v) => {
                                         setTxType(Number(v) as TransactionType);
                                         setCategoryId("none");
+                                        setManualCategory(false);
+                                        setSuggestedByHistory(false);
                                     }}
                                 >
                                     <SelectTrigger>
@@ -421,8 +485,23 @@ export function TransactionFormDialog({
                             </div>
                         ) : (
                             <div className="space-y-2">
-                                <Label>Categoria (opcional)</Label>
-                                <Select value={categoryId} onValueChange={setCategoryId}>
+                                <Label className="flex items-center justify-between gap-2">
+                                    <span>Categoria (opcional)</span>
+                                    {suggestedByHistory && (
+                                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+                                            <Sparkles className="h-3 w-3" />
+                                            Sugerida pelo histórico
+                                        </span>
+                                    )}
+                                </Label>
+                                <Select
+                                    value={categoryId}
+                                    onValueChange={(v) => {
+                                        setCategoryId(v);
+                                        setManualCategory(true);
+                                        setSuggestedByHistory(false);
+                                    }}
+                                >
                                     <SelectTrigger>
                                         <SelectValue />
                                     </SelectTrigger>

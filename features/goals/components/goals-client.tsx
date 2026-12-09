@@ -351,6 +351,7 @@ export function GoalsClient({ initialGoals, accounts }: GoalsClientProps) {
                                                 <Button
                                                     size="icon"
                                                     variant="ghost"
+                                                    aria-label={`Editar meta ${g.name}`}
                                                     className="h-8 w-8"
                                                     onClick={() => openEdit(g)}
                                                 >
@@ -359,6 +360,7 @@ export function GoalsClient({ initialGoals, accounts }: GoalsClientProps) {
                                                 <Button
                                                     size="icon"
                                                     variant="ghost"
+                                                    aria-label={`Cancelar meta ${g.name}`}
                                                     className="h-8 w-8"
                                                     onClick={() => handleCancel(g.id)}
                                                     title="Cancelar meta"
@@ -370,6 +372,7 @@ export function GoalsClient({ initialGoals, accounts }: GoalsClientProps) {
                                         <Button
                                             size="icon"
                                             variant="ghost"
+                                            aria-label={`Excluir meta ${g.name}`}
                                             className="h-8 w-8 text-destructive"
                                             onClick={() => handleDelete(g.id)}
                                             title="Excluir meta"

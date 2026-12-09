@@ -33,9 +33,20 @@ export function CurrencyInput({
 }: CurrencyInputProps) {
   const [negativeZero, setNegativeZero] = React.useState(false);
 
-  const isNegative = allowNegative && (valueCents < 0 || (valueCents === 0 && negativeZero));
+  const isNegative =
+    allowNegative && (valueCents < 0 || (valueCents === 0 && negativeZero));
   const displayValue =
     valueCents === 0 && isNegative ? "-0,00" : formatCentsDisplay(valueCents);
+
+  const toggleSign = () => {
+    if (!allowNegative || disabled) return;
+    if (valueCents === 0) {
+      setNegativeZero((prev) => !prev);
+    } else {
+      setNegativeZero(false);
+      onValueChange(-valueCents);
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
@@ -58,11 +69,7 @@ export function CurrencyInput({
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (allowNegative && e.key === "-") {
       e.preventDefault();
-      if (valueCents === 0) {
-        setNegativeZero((prev) => !prev);
-      } else {
-        onValueChange(-Math.abs(valueCents));
-      }
+      toggleSign();
       return;
     }
 
@@ -98,10 +105,7 @@ export function CurrencyInput({
     <div className="relative">
       <span
         aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-xs font-semibold text-muted-foreground select-none",
-          disabled && "opacity-50"
-        )}
+        className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-xs font-semibold text-muted-foreground select-none"
       >
         R$
       </span>
@@ -116,10 +120,36 @@ export function CurrencyInput({
         onPaste={handlePaste}
         className={cn(
           "pl-9 font-mono tabular-nums",
+          allowNegative && "pr-12",
           isNegative && "text-rose-600 dark:text-rose-400",
           className
         )}
       />
+      {allowNegative && (
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={toggleSign}
+          aria-label={
+            isNegative
+              ? "Tornar valor positivo"
+              : "Tornar valor negativo"
+          }
+          title={
+            isNegative
+              ? "Clique para tornar positivo"
+              : "Clique para tornar negativo"
+          }
+          className={cn(
+            "absolute top-1/2 right-1.5 -translate-y-1/2 rounded-md border px-1.5 py-0.5 font-mono text-xs font-semibold transition-colors cursor-pointer disabled:pointer-events-none disabled:opacity-50",
+            isNegative
+              ? "border-rose-500/40 bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 dark:text-rose-400"
+              : "border-border bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
+          )}
+        >
+          +/-
+        </button>
+      )}
     </div>
   );
 }

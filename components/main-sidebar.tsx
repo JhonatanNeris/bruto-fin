@@ -30,6 +30,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Logo } from "@/components/logo";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -97,34 +98,27 @@ function getInitials(name?: string | null, email?: string | null): string {
 
 interface MainSidebarProps {
   initialUser?: UserProfile | null;
+  pendingCount?: number;
 }
 
-export function MainSidebar({ initialUser = null }: MainSidebarProps) {
+export function MainSidebar({
+  initialUser = null,
+  pendingCount = 0,
+}: MainSidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const { setOpenMobile } = useSidebar();
   const [user, setUser] = useState<UserProfile | null>(initialUser);
-  const [pendingCount, setPendingCount] = useState(0);
   const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     setUser(initialUser);
   }, [initialUser]);
 
+  // Ensure mobile navigation drawer closes whenever route changes
   useEffect(() => {
-    let active = true;
-    fetch("/api/invitations/pending", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && data && typeof data.totalCount === "number") {
-          setPendingCount(data.totalCount);
-        }
-      })
-      .catch(() => {});
-
-    return () => {
-      active = false;
-    };
-  }, [pathname]);
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
 
   useEffect(() => {
     if (initialUser) return;
@@ -143,10 +137,13 @@ export function MainSidebar({ initialUser = null }: MainSidebarProps) {
     };
   }, [initialUser]);
 
+  const closeMobileDrawer = () => setOpenMobile(false);
+
   const handleLogout = async () => {
     if (loggingOut) return;
     try {
       setLoggingOut(true);
+      setOpenMobile(false);
       await fetch("/api/auth/logout", { method: "POST" });
       toast.success("Sessão encerrada");
       router.replace("/auth");
@@ -165,7 +162,11 @@ export function MainSidebar({ initialUser = null }: MainSidebarProps) {
   return (
     <Sidebar>
       <SidebarHeader className="flex h-16 items-center border-b px-4">
-        <Link href="/dashboard" className="focus-visible:outline-none">
+        <Link
+          href="/dashboard"
+          onClick={closeMobileDrawer}
+          className="focus-visible:outline-none"
+        >
           <Logo />
         </Link>
       </SidebarHeader>
@@ -191,6 +192,7 @@ export function MainSidebar({ initialUser = null }: MainSidebarProps) {
                       >
                         <Link
                           href={item.href}
+                          onClick={closeMobileDrawer}
                           className="flex w-full items-center justify-between"
                         >
                           <span className="flex items-center gap-2">
@@ -225,7 +227,7 @@ export function MainSidebar({ initialUser = null }: MainSidebarProps) {
               tooltip="Perfil e configurações"
               className="h-12 w-full justify-start gap-2"
             >
-              <Link href="/settings">
+              <Link href="/settings" onClick={closeMobileDrawer}>
                 <Avatar className="h-8 w-8">
                   <AvatarFallback className="bg-primary/15 text-xs font-semibold text-primary">
                     {initials}

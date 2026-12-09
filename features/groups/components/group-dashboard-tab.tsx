@@ -107,7 +107,7 @@ export function GroupDashboardTab({
             {/* Navegador de competência */}
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 className="text-base font-semibold capitalize">
+                    <h2 className="text-base font-semibold">
                         Visão Consolidada — {formatMonthYear(dashboard.month, dashboard.year)}
                     </h2>
                     <p className="text-xs text-muted-foreground">
@@ -118,17 +118,19 @@ export function GroupDashboardTab({
                     <Button
                         size="icon"
                         variant="outline"
+                        aria-label="Mês anterior"
                         disabled={loadingPeriod}
                         onClick={() => shiftMonth(-1)}
                     >
                         <ChevronLeft className="h-4 w-4" />
                     </Button>
-                    <span className="min-w-[140px] text-center text-sm font-medium capitalize">
+                    <span className="min-w-[140px] text-center text-sm font-medium">
                         {formatMonthYear(dashboard.month, dashboard.year)}
                     </span>
                     <Button
                         size="icon"
                         variant="outline"
+                        aria-label="Próximo mês"
                         disabled={loadingPeriod}
                         onClick={() => shiftMonth(1)}
                     >

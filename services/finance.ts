@@ -1,15 +1,18 @@
 import { redirect } from "next/navigation";
 import { backendFetch } from "@/services/backend";
 import type {
+    Account,
     CashFlowForecastReport,
     Category,
     CategoryComparisonReport,
     CategoryReport,
     CreditCard,
     MonthlyEvolutionReport,
+    OnboardingStatus,
     PersonalBudget,
     PersonalGoal,
     PersonalRecurringTransaction,
+    SafeToSpendReport,
     Tag,
     Transaction,
     TransactionType,
@@ -185,4 +188,55 @@ export async function getRecurrings(
 
 export async function getCurrentUserProfile(): Promise<UserProfile | null> {
     return safeGet<UserProfile | null>("/User/me", null);
+}
+
+export async function getAccounts(includeArchived = false): Promise<Account[]> {
+    return safeGet<Account[]>(`/Accounts?includeArchived=${includeArchived}`, []);
+}
+
+export async function getSafeToSpend(
+    month?: number,
+    year?: number
+): Promise<SafeToSpendReport> {
+    const now = new Date();
+    const m = month ?? now.getMonth() + 1;
+    const y = year ?? now.getFullYear();
+
+    return safeGet<SafeToSpendReport>(
+        `/Reports/safe-to-spend?month=${m}&year=${y}`,
+        {
+            period: { month: m, year: y },
+            currentBalanceCents: 0,
+            pendingRecurringIncomeCents: 0,
+            pendingRecurringExpenseCents: 0,
+            futureScheduledIncomeCents: 0,
+            futureScheduledExpenseCents: 0,
+            unpaidInvoicesDueThisMonthCents: 0,
+            monthlyIncomeCents: 0,
+            monthlyExpenseCents: 0,
+            transactionsCountThisMonth: 0,
+            safeToSpendMonthCents: 0,
+            safeToSpendThisWeekCents: 0,
+            safeToSpendPerDayCents: 0,
+            daysRemainingInMonth: 1,
+            totalBudgetLimitCents: 0,
+            totalBudgetRemainingCents: 0,
+            status: "Healthy",
+        }
+    );
+}
+
+export async function getOnboardingStatus(): Promise<OnboardingStatus> {
+    return safeGet<OnboardingStatus>("/Onboarding/status", {
+        hasAccounts: true,
+        accountsCount: 0,
+        hasCategories: true,
+        categoriesCount: 0,
+        hasTransactions: true,
+        transactionsCount: 0,
+        hasRecurrings: true,
+        recurringsCount: 0,
+        needsOnboarding: false,
+        progressPercent: 0,
+    });
 }

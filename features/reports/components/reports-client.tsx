@@ -220,25 +220,29 @@ export function ReportsClient({
                 title="Relatórios & Análises"
                 actions={
                     <div className="flex flex-wrap items-center gap-2">
-                        <Button
-                            size="icon"
-                            variant="outline"
-                            disabled={loading}
-                            onClick={() => shiftMonth(-1)}
-                        >
-                            <ChevronLeft className="h-4 w-4" />
-                        </Button>
-                        <span className="min-w-[140px] text-center text-sm font-medium capitalize">
-                            {formatMonthYear(month, year)}
-                        </span>
-                        <Button
-                            size="icon"
-                            variant="outline"
-                            disabled={loading}
-                            onClick={() => shiftMonth(1)}
-                        >
-                            <ChevronRight className="h-4 w-4" />
-                        </Button>
+                        <div className="inline-flex items-center gap-1.5">
+                            <Button
+                                size="icon"
+                                variant="outline"
+                                aria-label="Mês anterior"
+                                disabled={loading}
+                                onClick={() => shiftMonth(-1)}
+                            >
+                                <ChevronLeft className="h-4 w-4" />
+                            </Button>
+                            <span className="min-w-[136px] text-center text-sm font-medium">
+                                {formatMonthYear(month, year)}
+                            </span>
+                            <Button
+                                size="icon"
+                                variant="outline"
+                                aria-label="Próximo mês"
+                                disabled={loading}
+                                onClick={() => shiftMonth(1)}
+                            >
+                                <ChevronRight className="h-4 w-4" />
+                            </Button>
+                        </div>
                         <Button variant="outline" onClick={handleExportReport}>
                             <Download className="mr-2 h-4 w-4" />
                             Exportar CSV
@@ -429,14 +433,14 @@ export function ReportsClient({
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <p className="text-sm text-muted-foreground">
                             Comparando{" "}
-                            <strong className="capitalize text-foreground">
+                            <strong className="text-foreground">
                                 {formatMonthYear(
                                     comparison.currentPeriod.month,
                                     comparison.currentPeriod.year
                                 )}
                             </strong>{" "}
                             com{" "}
-                            <strong className="capitalize text-foreground">
+                            <strong className="text-foreground">
                                 {formatMonthYear(
                                     comparison.previousPeriod.month,
                                     comparison.previousPeriod.year
